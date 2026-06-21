@@ -1,0 +1,49 @@
+### USER
+
+You are a python working on a large scale Project using pytest. You are tasked with finishing a test that another developer has started, but the assert calls are missing. He only hinted at where the assert is through a "# ASSERTION_REMOVED" comment. Please fill in the marked assert, to achieve the intended testing for the context and achieve the proper behavioral intent of the code.
+The code is:
+def test_format_selection_by_vcodec_sort(self):
+        formats = [
+            {'format_id': 'av1-format', 'ext': 'mp4', 'vcodec': 'av1', 'acodec': 'none', 'url': TEST_URL},
+            {'format_id': 'vp9-hdr-format', 'ext': 'mp4', 'vcodec': 'vp09.02.50.10.01.09.18.09.00', 'acodec': 'none', 'url': TEST_URL},
+            {'format_id': 'vp9-sdr-format', 'ext': 'mp4', 'vcodec': 'vp09.00.50.08', 'acodec': 'none', 'url': TEST_URL},
+            {'format_id': 'h265-format', 'ext': 'mp4', 'vcodec': 'h265', 'acodec': 'none', 'url': TEST_URL},
+        ]
+        info_dict = _make_result(formats)
+
+        ydl = YDL({'format': 'bestvideo', 'format_sort': ['vcodec:vp9.2']})
+        ydl.process_ie_result(info_dict.copy())
+        downloaded = ydl.downloaded_info_dicts[0]
+        self.assertEqual(downloaded['format_id'], #ASSERTION REMOVED)
+
+        ydl = YDL({'format': 'bestvideo', 'format_sort': ['vcodec:vp9']})
+        ydl.process_ie_result(info_dict.copy())
+        downloaded = ydl.downloaded_info_dicts[0]
+        self.assertEqual(downloaded['format_id'], #ASSERTION REMOVED)
+
+        ydl = YDL({'format': 'bestvideo', 'format_sort': ['+vcodec:vp9.2']})
+        ydl.process_ie_result(info_dict.copy())
+        downloaded = ydl.downloaded_info_dicts[0]
+        self.assertEqual(downloaded['format_id'], #ASSERTION REMOVED)
+
+        ydl = YDL({'format': 'bestvideo', 'format_sort': ['+vcodec:vp9']})
+        ydl.process_ie_result(info_dict.copy())
+        downloaded = ydl.downloaded_info_dicts[0]
+        self.assertEqual(downloaded['format_id'], #ASSERTION REMOVED)
+
+
+As help he provided you with some extra code snippets:
+
+Only reply with the assert statements you deem best-fit to achieve the intended behavior! Make sure you reply with the statements in the correct order! You can add a line prefix to them if you wish.
+
+
+### ASSISTANT
+```python
+        self.assertEqual(downloaded['format_id'], 'vp9-hdr-format')
+
+        self.assertEqual(downloaded['format_id'], 'vp9-sdr-format')
+
+        self.assertEqual(downloaded['format_id'], 'vp9-hdr-format')
+
+        self.assertEqual(downloaded['format_id'], 'vp9-sdr-format')
+```
